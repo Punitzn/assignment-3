@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+<body class ="bg-light p-3">
+    <div class="container  w-50">
+        <div class="card shadow d-flex flex-column align-items-center mt-5 p-3">
+            <h3>Number of consonant and vowels</h3>
+            <input type="text" id="string" placeholder="Enter string(Min 20 char)" class="my-3">
+          <button class="btn btn-primary w-25 mb-4" onclick="strCount()">Count</button>
+                    <div class="invalid alert alert-danger  d-none text-center my-3">Please enter minimum 20 character</div>
+          <div class="consonant alert alert-success w-25 d-none text-center my-3"></div>
+           <div class="vowels alert alert-success w-25 d-none text-center my-3"></div>
+
+        </div>
+    </div>
+
+    <script>
+
+        function strCount(){
+            
+            const string=document.getElementById('string').value;
+            let invalid=document.querySelector('.invalid');
+            if(string.length<20){
+             invalid.classList.remove('d-none');
+             document.querySelector('.consonant').classList.add('d-none');
+             document.querySelector('.vowels').classList.add('d-none');
+             return;
+            }
+             invalid.classList.add('d-none');
+            let arr=string.replaceAll(" ", "").split("");
+            let filtered=arr.filter(str=>
+                "aeiou".includes(str.toLowerCase())
+            );
+            let vowels=Number(filtered.length);
+            let consonant=Number(arr.length)-vowels;
+            let conso=document.querySelector('.consonant');
+            let vow=document.querySelector('.vowels');
+            conso.innerText=`Consonents:  ${consonant}`;
+            conso.classList.remove('d-none');
+            vow.innerText=`Vowels:  ${vowels}`;
+            vow.classList.remove('d-none');
+
+            
+        } 
+    </script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Averages</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <div class="container mt-5">
+        <div class="card shadow p-4">
+            <h2 class="text-center mb-4">Student Average Calculator</h2>
+
+            <div class="text-center">
+                <button class="btn btn-primary" onclick="calculateAverage()">
+                    Calculate Averages
+                </button>
+            </div>
+
+            <div id="result" class="mt-4"></div>
+        </div>
+    </div>
+
+    <script>
+        const students = [
+            {
+                student1: {
+                    subject1: 44,
+                    subject2: 56,
+                    subject3: 87,
+                    subject4: 97,
+                    subject5: 37
+                }
+            },
+            {
+                student2: {
+                    subject1: 44,
+                    subject2: 56,
+                    subject3: 87,
+                    subject4: 97,
+                    subject5: 37
+                }
+            },
+            {
+                student3: {
+                    subject1: 44,
+                    subject2: 56,
+                    subject3: 87,
+                    subject4: 97,
+                    subject5: 37
+                }
+            }
+        ];
+
+        function calculateAverage() {
+
+            const result = students.map(student => {
+
+                const studentName = Object.keys(student)[0];
+
+                const marks = Object.values(student[studentName]);
+
+                const total = marks.reduce(
+                    (sum, mark) => sum + mark,
+                    0
+                );
+
+                const average = total / marks.length;
+
+                return {
+                    [studentName]: {
+                        average: average
+                    }
+                };
+            });
+
+            const output = document.getElementById("result");
+            output.innerHTML = "";
+
+            result.forEach(student => {
+
+                const studentName = Object.keys(student)[0];
+                const average = student[studentName].average;
+
+                output.innerHTML += `
+                    <div class="alert alert-success">
+                        <strong>${studentName}</strong> :
+                        Average = ${average}
+                    </div>
+                `;
+            });
+        }
+    </script>
+
+</body>
+</html>

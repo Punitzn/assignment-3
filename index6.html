@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+<body class ="bg-light p-3">
+    <div class="container  w-50">
+        <div class="card shadow d-flex flex-column align-items-center mt-5 p-3">
+            <h3>Number of consonant and vowels</h3>
+            <input type="text" id="number" placeholder="Enter number" class="my-3">
+          <button class="btn btn-primary w-25 mb-4" onclick="arrFilter()">Filter</button>
+           <div class="filter alert alert-success w-25 d-none text-center my-3"></div>
+
+        </div>
+    </div>
+
+    <script>
+
+        function arrFilter(){
+            
+            const number=document.getElementById('number').value;
+            let arr=number.replaceAll(" ","").split(",").map(num=>Number(num));
+            
+             
+            let filtered=arr.filter(str=>
+                str>5
+            );
+            
+            let result=document.querySelector('.filter');
+            result.innerText=`Output:[${filtered.join(",")}]`;
+            result.classList.remove('d-none');
+
+            
+        } 
+    </script>
+</body>
+</html>

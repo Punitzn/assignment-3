@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+</head>
+<body>
+    <div class="container w-50 mt-5">
+        <div class="card shadow p-3">
+
+        <h3 class="text-center">Reverse String</h3>
+        <input type="text" id="instr" placeholder="Enter string" class="my-3 ">
+        <div class="text-center mb-3">
+        <button class="btn btn-primary w-25 " onclick="reverString()">Reverse</button>
+        </div>
+        <div class="result alert alert-success mt-3 d-none"></div>
+        </div>
+    </div>
+
+    <script>
+        
+
+       const reverString=()=>{
+        const string= document.getElementById('instr').value;
+           let result= string.split(" ").reverse().join(" ");
+           let res=document.querySelector('.result');
+           res.innerText=result;
+           res.classList.remove('d-none');
+           
+        }
+
+
+    </script>
+</body>
+</html>

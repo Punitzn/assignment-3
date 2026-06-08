@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Average</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <div class="container mt-5">
+        <div class="card shadow p-4">
+            <h2 class="text-center mb-4">Student Averages</h2>
+
+            <button class="btn btn-primary mb-3" onclick="showAverages()">
+                Calculate Averages
+            </button>
+
+            <ul id="result" class="list-group"></ul>
+        </div>
+    </div>
+
+    <script>
+        const students = [
+            { name: "Ram", scores: [80, 70, 60] },
+            { name: "Mohan", scores: [80, 70, 90] },
+            { name: "Sai", scores: [60, 70, 80] },
+            { name: "Hemang", scores: [90, 90, 80, 80] }
+        ];
+
+        function showAverages() {
+
+            const averages = students.map(student => {
+
+                const total = student.scores.reduce(
+                    (sum, score) => sum + score,
+                    0
+                );
+
+                return {
+                    name: student.name,
+                    average: total / student.scores.length
+                };
+            });
+
+            const result = document.getElementById("result");
+            result.innerHTML = "";
+
+            averages.forEach(student => {
+                result.innerHTML += `
+                    <li class="list-group-item">
+                        <strong>${student.name}</strong> :
+                        Average = ${student.average}
+                    </li>
+                `;
+            });
+        }
+    </script>
+
+</body>
+</html>

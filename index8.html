@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sum of digits</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <div class="container d-flex flex-column align-items-center mt-5">
+        <div class="card shadow p-4 d-flex align-items-center w-50">
+            <h2 class="text-center mb-4">Repeated Sum of Digits</h2>
+
+             <input type="number" id="digit" placeholder="Enter Number" class=" w-25 my-3 ">
+            <button class="btn btn-primary my-3" onclick="sumDigits()">
+                Calculate Sum
+            </button>
+
+            <div id="result" class="alert alert-success d-none"></div>
+        </div>
+    </div>
+
+    <script>
+        function perDigitSum(n){
+         let sum=0;
+            while(n>0){
+
+            let d=n%10;
+            sum+=d;
+            n=Math.floor(n/10);  
+        }
+          return sum;
+        }
+
+       function sumDigits(){
+        const input=Number(document.getElementById('digit').value);
+        let number=input;
+
+        while(number>10){
+           number= perDigitSum(number);
+        }
+
+        let res=document.getElementById('result');
+        res.classList.add('d-none');
+        res.innerText=number;
+        res.classList.remove('d-none');
+
+       
+        
+       }
+    </script>
+
+</body>
+</html>

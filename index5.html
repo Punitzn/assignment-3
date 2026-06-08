@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Word Replacement</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5 w-50">
+    <div class="card p-4 shadow">
+
+        <h3 class="text-center">Replace Wrong Word</h3>
+
+        <input type="text" id="sentence" class="form-control my-2"
+               placeholder="Enter sentence">
+
+        <input type="text" id="wrong" class="form-control my-2"
+               placeholder="Wrong word">
+
+        <input type="text" id="correct" class="form-control my-2"
+               placeholder="Correct word">
+
+        <button class="btn btn-primary mt-2" onclick="replaceWord()">
+            Replace
+        </button>
+
+        <div class="alert alert-success mt-3 d-none result"></div>
+
+    </div>
+</div>
+
+<script>
+function correctfn(string, wrong, correct) {
+    return string.replace(wrong, correct);
+}
+
+function replaceWord() {
+    let sentence = document.getElementById("sentence").value;
+    let wrong = document.getElementById("wrong").value;
+    let correct = document.getElementById("correct").value;
+
+    let result = correctfn(sentence, wrong, correct);
+
+    let output = document.querySelector(".result");
+    output.innerText = result;
+    output.classList.remove("d-none");
+}
+</script>
+
+</body>
+</html>

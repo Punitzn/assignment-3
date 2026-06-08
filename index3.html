@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+<body class ="bg-success">
+    <div class="container  w-50">
+        <div class="card shadow d-flex flex-column align-items-center mt-5">
+          <div class="alert alert-info w-25 text-center  my-4">INDIA</div>
+          <button class="btn btn-primary w-25 mb-4" onclick="strSplice()">Convert</button>
+          <div class="result alert alert-success w-25 d-none text-center"></div>
+        </div>
+    </div>
+
+    <script>
+
+        function strSplice(){
+            let string="INDIA";
+            let arr=string.split("");
+            arr.splice(3,0,"O","N","E","S");
+            let result=arr.join("");
+           let res= document.querySelector('.result');
+           res.innerText=result;
+           res.classList.remove('d-none');
+        } 
+    </script>
+</body>
+</html>
